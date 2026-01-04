@@ -11,7 +11,7 @@ This page explains how `gitai` works under the hood, from the TUI interaction to
 -   **`internal/tui/suggest`**: Manages the interactive terminal UI using the [Bubble Tea](https://github.com/charmbracelet/bubbletea) framework.
 -   **`internal/ai`**: Orchestrates the prompt construction and interacts with AI backends via the `CommitMessageGenerator` interface.
 -   **`internal/ai/provider`**: Implementation of specific AI adapters (OpenAI, Gemini, Ollama).
--   **`internal/git`**: Wraps native `git` commands to extract diffs, status, and repository metadata.
+-   **`internal/git`**: Interacts with the repository using the [go-git](https://github.com/go-git/go-git) library to extract diffs, status, and metadata without requiring an external `git` binary.
 -   **`internal/security`**: Implements the local keyword scanner that inspects diffs before they are processed.
 -   **`internal/cleaner`**: Sanitizes and formats the raw text returned by AI providers.
 
@@ -19,12 +19,12 @@ This page explains how `gitai` works under the hood, from the TUI interaction to
 
 When you run `gitai suggest`, the following sequence occurs:
 
-1.  **File Selection**: `gitai` queries `git status --porcelain`. The user selects which files to include in the commit via the TUI.
+1.  **File Selection**: `gitai` queries the repository status using `go-git`. The user selects which files to include in the commit via the TUI.
 2.  **Hint Input**: The user can provide an optional "hint" (e.g., "This fix handles null pointers").
 3.  **Hint Processing**:
     -   If the hint contains a Jira URL (e.g., `jira.com/browse/PROJ-123`) or a GitHub issue link, the `HintProcessor` extracts the ID.
     -   This ID is automatically prepended to the AI prompt to ensure the generated message includes the ticket reference.
-4.  **Security Scan**: The `git diff` of the selected files is generated. The `security` package scans this diff for blocked keywords (passwords, keys). If a match is found, the flow is aborted.
+4.  **Security Scan**: A unified diff of the selected files is generated. The `security` package scans this diff for blocked keywords (passwords, keys). If a match is found, the flow is aborted.
 5.  **Prompt Assembly**: `gitai` combines the system prompt (stored in `system_prompt.md`), the git diff, the git status, and the processed hint into a single payload.
 6.  **AI Request**: The payload is sent to the configured `AIProvider`.
 7.  **Cleaning & Output**: The AI response is sanitized (removing markdown code fences, trailing periods, etc.) and displayed in the TUI for review.
