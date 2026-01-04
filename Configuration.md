@@ -36,6 +36,8 @@ ollama:
 suggest:
   editor: "builtin" # builtin, system, or command (e.g. "code -w")
   bullet_point: "-"
+  hint: ""         # Provide a default hint
+  no-hint: false   # Skip the hint prompt by default
 
 security:
   keywords: # Add custom sensitive keywords to block
@@ -56,6 +58,8 @@ All configuration keys can be set via environment variables. The prefix is `GITA
 | `ollama.path` | `GITAI_OLLAMA_PATH` | Path to Ollama binary. |
 | `suggest.editor` | `GITAI_SUGGEST_EDITOR` | Editor for commit messages. |
 | `suggest.bullet_point` | `GITAI_SUGGEST_BULLET_POINT` | Bullet char for lists. |
+| `suggest.hint` | `GITAI_SUGGEST_HINT` | Default hint for message generation. |
+| `suggest.no-hint` | `GITAI_SUGGEST_NO-HINT` | Skip the hint input prompt. |
 | `security.keywords` | `GITAI_SENSITIVE_KEYWORDS` | Comma-separated blocklist. |
 
 *Note: Legacy environment variables like `OPENAI_API_KEY` and `GEMINI_API_KEY` are also supported for backward compatibility.*
