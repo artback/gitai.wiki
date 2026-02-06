@@ -4,7 +4,7 @@
 
 ## OpenAI (GPT)
 
-Uses OpenAI's GPT models (default: `gpt-3.5-turbo`) to generate commit messages.
+Uses OpenAI's GPT models (default: `gpt-4o-mini`) to generate commit messages.
 
 *   **Provider ID**: `gpt`
 *   **Required Config**: API Key
@@ -21,6 +21,27 @@ Uses OpenAI's GPT models (default: `gpt-3.5-turbo`) to generate commit messages.
 3.  Run:
     ```sh
     gitai suggest --provider=gpt
+    ```
+
+## Anthropic (Claude)
+
+Uses Anthropic's Claude models (default: `claude-3-5-sonnet-20240620`).
+
+*   **Provider ID**: `anthropic`
+*   **Required Config**: API Key
+
+### Setup
+
+1.  Get an API key from [Anthropic Console](https://console.anthropic.com/).
+2.  Set it via environment variable:
+    ```sh
+    export GITAI_AI_API_KEY="sk-ant-..."
+    # or specific
+    export ANTHROPIC_API_KEY="sk-ant-..."
+    ```
+3.  Run:
+    ```sh
+    gitai suggest --provider=anthropic
     ```
 
 ## Google Gemini
@@ -42,6 +63,69 @@ Uses Google's Gemini models (via `google.golang.org/genai`).
 3.  Run:
     ```sh
     gitai suggest --provider=gemini
+    ```
+
+## Groq
+
+Uses Groq's ultra-fast LPU inference engine (default: `llama3-70b-8192`).
+
+*   **Provider ID**: `groq`
+*   **Required Config**: API Key
+
+### Setup
+
+1.  Get an API key from [Groq Console](https://console.groq.com/).
+2.  Set it via environment variable:
+    ```sh
+    export GITAI_AI_API_KEY="gsk_..."
+    # or specific
+    export GROQ_API_KEY="gsk_..."
+    ```
+3.  Run:
+    ```sh
+    gitai suggest --provider=groq
+    ```
+
+## DeepSeek
+
+Uses DeepSeek's models (default: `deepseek-chat`).
+
+*   **Provider ID**: `deepseek`
+*   **Required Config**: API Key
+
+### Setup
+
+1.  Get an API key from [DeepSeek Platform](https://platform.deepseek.com/).
+2.  Set it via environment variable:
+    ```sh
+    export GITAI_AI_API_KEY="sk-..."
+    # or specific
+    export DEEPSEEK_API_KEY="sk-..."
+    ```
+3.  Run:
+    ```sh
+    gitai suggest --provider=deepseek
+    ```
+
+## XAI (Grok)
+
+Uses xAI's Grok models (default: `grok-beta`).
+
+*   **Provider ID**: `xai`
+*   **Required Config**: API Key
+
+### Setup
+
+1.  Get an API key from [xAI Console](https://console.x.ai/).
+2.  Set it via environment variable:
+    ```sh
+    export GITAI_AI_API_KEY="xai-..."
+    # or specific
+    export XAI_API_KEY="xai-..."
+    ```
+3.  Run:
+    ```sh
+    gitai suggest --provider=xai
     ```
 
 ## Ollama (Local)
@@ -89,3 +173,4 @@ You can adjust how the AI generates messages:
 
 *   **Temperature** (`--temperature`, default `0.7`): Controls "creativity". Lower values (e.g., `0.2`) make output more deterministic and focused. Higher values (e.g., `0.9`) make it more varied.
 *   **Max Tokens** (`--max_tokens`, default `256`): Limits the length of the generated message.
+*   **Model** (`ai.model`): Override the default model for a provider (e.g., set `gpt-4o` for OpenAI or `llama-3.1-70b-versatile` for Groq).

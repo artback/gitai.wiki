@@ -25,8 +25,9 @@ The configuration loading order is (highest to lowest priority):
 
 ```yaml
 ai:
-  provider: "gpt" # gpt, gemini, ollama, or geminicli
+  provider: "gpt" # gpt, anthropic, groq, deepseek, xai, gemini, ollama
   api_key: "sk-..." # Optional if using env vars
+  model: ""         # Optional: override default model
   temperature: 0.7
   max_tokens: 256
 
@@ -38,6 +39,7 @@ suggest:
   bullet_point: "-"
   hint: ""         # Provide a default hint
   no-hint: false   # Skip the hint prompt by default
+  atomic: false    # Enable atomic commit suggestion by default
 
 security:
   keywords: # Add custom sensitive keywords to block
@@ -53,13 +55,21 @@ All configuration keys can be set via environment variables. The prefix is `GITA
 | :--- | :--- | :--- |
 | `ai.provider` | `GITAI_AI_PROVIDER` | The AI backend to use. |
 | `ai.api_key` | `GITAI_AI_API_KEY` | API key for the provider. |
+| `ai.model` | `GITAI_AI_MODEL` | Specific model to use (e.g. `gpt-4o`). |
 | `ai.temperature` | `GITAI_AI_TEMPERATURE` | Creativity of the AI (0.0 - 1.0). |
 | `ai.max_tokens` | `GITAI_AI_MAX_TOKENS` | Max length of generated message. |
 | `ollama.path` | `GITAI_OLLAMA_PATH` | Path to Ollama binary. |
 | `suggest.editor` | `GITAI_SUGGEST_EDITOR` | Editor for commit messages. |
 | `suggest.bullet_point` | `GITAI_SUGGEST_BULLET_POINT` | Bullet char for lists. |
 | `suggest.hint` | `GITAI_SUGGEST_HINT` | Default hint for message generation. |
-| `suggest.no-hint` | `GITAI_SUGGEST_NO-HINT` | Skip the hint input prompt. |
+| `suggest.no-hint` | `GITAI_SUGGEST_NO-HINT` | Skip the hint prompt by default. |
+| `suggest.atomic` | `GITAI_SUGGEST_ATOMIC` | Enable atomic commits by default. |
 | `security.keywords` | `GITAI_SENSITIVE_KEYWORDS` | Comma-separated blocklist. |
 
-*Note: Legacy environment variables like `OPENAI_API_KEY` and `GEMINI_API_KEY` are also supported for backward compatibility.*
+*Note: Provider-specific legacy environment variables are also supported for backward compatibility and ease of use:*
+- `OPENAI_API_KEY`
+- `ANTHROPIC_API_KEY`
+- `GEMINI_API_KEY`
+- `GROQ_API_KEY`
+- `DEEPSEEK_API_KEY`
+- `XAI_API_KEY`
